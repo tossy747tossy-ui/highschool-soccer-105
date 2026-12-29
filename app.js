@@ -114,6 +114,24 @@
     return Boolean(m.teamA?.featured || m.teamB?.featured);
   }
 
+  // スポブル動画URL（個別videoUrlがあれば直リンク、なければ特設ページへ）
+  function getVideoLinkInfo(m) {
+    const directUrl = m.videoUrl && m.videoUrl.trim();
+    if (directUrl) {
+      return {
+        url: directUrl,
+        label: "▶ スポブルでハイライト動画を見る",
+        isDirect: true
+      };
+    }
+    const fallbackUrl = data.meta.sportsbullUrl || "https://sportsbull.jp/highschool-soccer/";
+    return {
+      url: fallbackUrl,
+      label: m.status === "finished" ? "▶ スポブルで動画・ハイライトを探す" : "▶ スポブルで配信ページを見る",
+      isDirect: false
+    };
+  }
+
   // トーナメント内カードHTML生成
   function createBracketCardHTML(matchId) {
     const m = allMatchesMap[matchId];
@@ -371,8 +389,11 @@
               }`
             : `<div class="score-vs">VS</div>`;
 
+        const videoInfo = getVideoLinkInfo(m);
+        const showVideoBtn = m.status === "finished" || m.status === "upcoming";
+
         return `
-          <button type="button" class="${classes.join(" ")}" data-match-id="${m.id}">
+          <div class="${classes.join(" ")}" role="button" tabindex="0" data-match-id="${m.id}">
             <div class="match-card-head">
               <span class="match-round-pill">${escapeHtml(m.id)}・${escapeHtml(m.roundLabel)}</span>
               <span class="match-status-pill ${m.status}">${statusText[m.status] || ""}</span>
@@ -393,7 +414,12 @@
               <span>🏟 ${escapeHtml(m.venue)}</span>
             </div>
             ${m.note ? `<p class="match-note">${escapeHtml(m.note)}</p>` : ""}
-          </button>
+            ${
+              showVideoBtn
+                ? `<a class="video-link-btn" href="${escapeHtml(videoInfo.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(videoInfo.label)} ↗</a>`
+                : ""
+            }
+          </div>
         `;
       })
       .join("");
@@ -403,8 +429,17 @@
 
   // 試合詳細モーダル
   function bindMatchModalButtons(root) {
-    root.querySelectorAll("[data-match-id]").forEach((btn) => {
-      btn.addEventListener("click", () => openModal(btn.getAttribute("data-match-id")));
+    root.querySelectorAll("[data-match-id]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        openModal(el.getAttribute("data-match-id"));
+      });
+      el.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) {
+          e.preventDefault();
+          openModal(el.getAttribute("data-match-id"));
+        }
+      });
     });
   }
 
@@ -421,6 +456,8 @@
 
     const winA = m.status === "finished" && m.winner === "A" ? " is-winner" : "";
     const winB = m.status === "finished" && m.winner === "B" ? " is-winner" : "";
+
+    const videoInfo = getVideoLinkInfo(m);
 
     modalBody.innerHTML = `
       <div class="modal-meta" id="modal-title">${escapeHtml(m.id)}｜${escapeHtml(m.roundLabel)}（${escapeHtml(m.block)}ブロック）</div>
@@ -439,6 +476,14 @@
       <div class="modal-info-row"><span>キックオフ</span><strong>${escapeHtml(m.time)}</strong></div>
       <div class="modal-info-row"><span>会場</span><strong>${escapeHtml(m.venue)}</strong></div>
       ${m.note ? `<div class="modal-note-box">${escapeHtml(m.note)}</div>` : ""}
+      <div class="modal-video-wrap">
+        <a class="video-link-btn" href="${escapeHtml(videoInfo.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(videoInfo.label)} ↗</a>
+        ${
+          videoInfo.isDirect
+            ? ""
+            : `<p class="video-helper-note">※スポブル特設ページで「${escapeHtml(m.teamA.name)} vs ${escapeHtml(m.teamB.name)}」を選択してください</p>`
+        }
+      </div>
     `;
     modal.hidden = false;
   }
