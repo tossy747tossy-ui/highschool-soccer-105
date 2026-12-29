@@ -124,7 +124,7 @@
         isDirect: true
       };
     }
-    const fallbackUrl = data.meta.sportsbullUrl || "https://sportsbull.jp/highschool-soccer/";
+    const fallbackUrl = data.meta.sportsbullUrl || "https://sportsbull.jp/highschool_soccer/";
     return {
       url: fallbackUrl,
       label: m.status === "finished" ? "▶ スポブルで動画・ハイライトを探す" : "▶ スポブルで配信ページを見る",
@@ -478,6 +478,11 @@
       ${m.note ? `<div class="modal-note-box">${escapeHtml(m.note)}</div>` : ""}
       <div class="modal-video-wrap">
         <a class="video-link-btn" href="${escapeHtml(videoInfo.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(videoInfo.label)} ↗</a>
+        ${
+          m.archiveUrl
+            ? `<a class="video-link-btn video-link-secondary" href="${escapeHtml(m.archiveUrl)}" target="_blank" rel="noopener noreferrer">📺 フルマッチ見逃しを見る ↗</a>`
+            : ""
+        }
         ${
           videoInfo.isDirect
             ? ""
