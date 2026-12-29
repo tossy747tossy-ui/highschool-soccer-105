@@ -13,6 +13,9 @@
   --gold-400: #f2c45a;
   --gold-500: #d9a441;
   --gold-600: #b38022;
+  --pitch-400: #34d399;
+  --pitch-500: #16a34a;
+  --pitch-600: #15803d;
   --text-main: #f8fafc;
   --text-sub: #c6d4e8;
   --text-muted: #8ea4c4;
@@ -133,15 +136,110 @@ code {
   background: rgba(242, 196, 90, 0.12);
 }
 
-/* ==================== ヒーロー ==================== */
+/* ==================== ヒーロー（国立スタジアム・ナイトゲーム） ==================== */
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 76px 0 64px;
+  padding: 70px 0 68px;
   background:
-    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(34, 71, 125, 0.65), transparent 72%),
-    linear-gradient(180deg, #0b1f3b 0%, var(--navy-950) 100%);
-  border-bottom: 1px solid rgba(242, 196, 90, 0.25);
+    radial-gradient(ellipse 75% 65% at 50% -5%, rgba(22, 163, 74, 0.24), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 50% 100%, rgba(242, 196, 90, 0.14), transparent 70%),
+    linear-gradient(180deg, #07192f 0%, #051120 55%, #040d1a 100%);
+  border-bottom: none;
+}
+
+/* 芝生ピッチ風の極うすストライプ */
+.hero-turf {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(22, 163, 74, 0.045) 0px,
+    rgba(22, 163, 74, 0.045) 68px,
+    transparent 68px,
+    transparent 136px
+  );
+  pointer-events: none;
+}
+
+/* ナイターの斜めスポットライト */
+.hero-beam {
+  position: absolute;
+  top: -120px;
+  width: 340px;
+  height: 760px;
+  pointer-events: none;
+  opacity: 0.16;
+  background: linear-gradient(180deg, rgba(255, 240, 190, 0.9), transparent 75%);
+  filter: blur(28px);
+}
+
+.hero-beam-left {
+  left: -40px;
+  transform: rotate(-22deg);
+}
+
+.hero-beam-right {
+  right: -40px;
+  transform: rotate(22deg);
+}
+
+.hero-pitch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.hero-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) skewX(-10deg);
+  font-family: var(--font-num);
+  font-size: clamp(7rem, 22vw, 17rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.035);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 18px rgba(242, 196, 90, 0.45));
+}
+
+.hero-catch {
+  margin: 12px 0 0;
+}
+
+.hero-catch span {
+  display: inline-block;
+  font-family: var(--font-num);
+  font-size: 0.88rem;
+  letter-spacing: 0.24em;
+  color: var(--pitch-400);
+  padding: 3px 16px;
+  background: rgba(22, 163, 74, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  transform: skewX(-12deg);
+}
+
+.hero-accent-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--pitch-500) 0%, var(--gold-400) 35%, var(--gold-300) 50%, var(--gold-400) 65%, var(--pitch-500) 100%);
+  box-shadow: 0 0 16px rgba(242, 196, 90, 0.55);
 }
 
 .hero-glow {
@@ -424,17 +522,35 @@ code {
 .section-kicker {
   display: inline-block;
   font-family: var(--font-num);
-  font-size: 0.9rem;
-  letter-spacing: 0.18em;
-  color: var(--gold-400);
+  font-size: 0.86rem;
+  letter-spacing: 0.2em;
+  color: var(--navy-950);
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  padding: 2px 14px;
+  transform: skewX(-12deg);
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .section-title {
   margin: 0;
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 900;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pitch-500), var(--gold-400));
 }
 
 .section-desc {
@@ -574,11 +690,20 @@ code {
 
 .bracket-scroller {
   overflow-x: auto;
-  padding: 20px 10px 28px;
+  padding: 22px 12px 30px;
   border-radius: var(--radius-lg);
-  background: rgba(5, 15, 30, 0.72);
-  border: 1px solid rgba(242, 196, 90, 0.28);
-  box-shadow: var(--shadow-lg);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(22, 163, 74, 0.055) 0px,
+      rgba(22, 163, 74, 0.055) 58px,
+      transparent 58px,
+      transparent 116px
+    ),
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(22, 163, 74, 0.1), transparent 70%),
+    rgba(5, 15, 30, 0.82);
+  border: 1.5px solid rgba(242, 196, 90, 0.38);
+  box-shadow: var(--shadow-lg), inset 0 0 40px rgba(22, 163, 74, 0.08);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -782,8 +907,16 @@ code {
 
 /* ブロック別拡大ビュー */
 .bracket-block-wrap {
-  background: rgba(5, 15, 30, 0.72);
-  border: 1px solid rgba(242, 196, 90, 0.28);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(22, 163, 74, 0.05) 0px,
+      rgba(22, 163, 74, 0.05) 56px,
+      transparent 56px,
+      transparent 112px
+    ),
+    rgba(5, 15, 30, 0.8);
+  border: 1.5px solid rgba(242, 196, 90, 0.35);
   border-radius: var(--radius-lg);
   padding: 20px;
   overflow-x: auto;
@@ -915,9 +1048,17 @@ code {
 }
 
 .match-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--gold-400);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(52, 211, 153, 0.28);
+}
+
+.match-card {
+  border-top: 3px solid rgba(22, 163, 74, 0.55);
+}
+
+.match-card.is-featured {
+  border-top-color: #60a5fa;
 }
 
 .match-card.is-featured {
