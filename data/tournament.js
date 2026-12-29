@@ -15,10 +15,11 @@ window.TOURNAMENT_DATA = {
     period: "2026年12月28日（月）〜 2027年1月11日（月・祝）",
     mainVenue: "MUFGスタジアム（国立競技場）",
     totalTeams: 48,
-    lastUpdated: "2026年12月29日 19:15 時点（1回戦全16試合 結果・スポブル動画導線対応）",
-    sportsbullUrl: "https://sportsbull.jp/highschool-soccer/",
+    lastUpdated: "2026年12月29日 19:25 時点（1回戦全16試合 スポブル個別動画リンク反映済み）",
+    sportsbullUrl: "https://sportsbull.jp/highschool_soccer/",
     officialUrls: [
-      { label: "スポブル（全試合無料配信・ハイライト）", url: "https://sportsbull.jp/highschool-soccer/" },
+      { label: "スポブル（全試合無料配信・ハイライト一覧）", url: "https://sportsbull.jp/highschool_soccer/video/section/?type=highlight&tournament=national" },
+      { label: "スポブル（高校サッカー特設ページ）", url: "https://sportsbull.jp/highschool_soccer/" },
       { label: "JFA公式サイト（日程・結果）", url: "https://www.jfa.jp/match/alljapan_highschool_2026/" },
       { label: "日本テレビ 大会公式サイト", url: "https://www.ntv.co.jp/soc/105/" }
     ]
@@ -43,7 +44,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "堀越", pref: "東京B" },
       teamB: { name: "三重", pref: "三重" },
       scoreA: 0, scoreB: 0, pkA: 1, pkB: 4, winner: "B", status: "finished",
-      note: "開幕戦から緊迫のスコアレス。PK戦（4-1）を制した三重が2回戦へ進出！"
+      note: "開幕戦から緊迫のスコアレス。PK戦（4-1）を制した三重が2回戦へ進出！",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10548/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10548/archive/"
     },
     M2: {
       id: "M2", block: "A", round: "r1", roundLabel: "1回戦",
@@ -51,7 +54,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "日大藤沢", pref: "神奈川" },
       teamB: { name: "生駒", pref: "奈良" },
       scoreA: 2, scoreB: 1, winner: "A", status: "finished",
-      note: "地元・神奈川の日大藤沢が競り勝って2回戦進出。"
+      note: "地元・神奈川の日大藤沢が競り勝って2回戦進出。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10557/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10557/archive/"
     },
     M3: {
       id: "M3", block: "A", round: "r1", roundLabel: "1回戦",
@@ -59,7 +64,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "明桜", pref: "秋田" },
       teamB: { name: "大手前高松", pref: "香川" },
       scoreA: 1, scoreB: 0, winner: "A", status: "finished",
-      note: "明桜が1点を守り切り、初戦突破。"
+      note: "明桜が1点を守り切り、初戦突破。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10549/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10549/archive/"
     },
     M4: {
       id: "M4", block: "A", round: "r1", roundLabel: "1回戦",
@@ -67,7 +74,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "聖和学園", pref: "宮城" },
       teamB: { name: "高知", pref: "高知" },
       scoreA: 3, scoreB: 2, winner: "A", status: "finished",
-      note: "撃ち合いの激闘を制し、聖和学園が2大会連続の2回戦進出！"
+      note: "撃ち合いの激闘を制し、聖和学園が2大会連続の2回戦進出！",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10550/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10550/archive/"
     },
     M5: {
       id: "M5", block: "B", round: "r1", roundLabel: "1回戦",
@@ -75,7 +84,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "専大北上", pref: "岩手" },
       teamB: { name: "徳島市立", pref: "徳島" },
       scoreA: 1, scoreB: 1, pkA: 5, pkB: 6, winner: "B", status: "finished",
-      note: "サドンデスに及ぶ大熱戦のPK戦（6-5）を徳島市立が制す。"
+      note: "サドンデスに及ぶ大熱戦のPK戦（6-5）を徳島市立が制す。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10558/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10558/archive/"
     },
     M6: {
       id: "M6", block: "B", round: "r1", roundLabel: "1回戦",
@@ -83,7 +94,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "静岡学園", pref: "静岡" },
       teamB: { name: "興南", pref: "沖縄" },
       scoreA: 10, scoreB: 0, winner: "A", status: "finished",
-      note: "名門・静岡学園が圧倒的攻撃力で10得点大勝スタート！"
+      note: "名門・静岡学園が圧倒的攻撃力で10得点大勝スタート！",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10551/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10551/archive/"
     },
     M7: {
       id: "M7", block: "B", round: "r1", roundLabel: "1回戦",
@@ -91,7 +104,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "山梨学院", pref: "山梨" },
       teamB: { name: "柳ヶ浦", pref: "大分" },
       scoreA: 6, scoreB: 2, winner: "A", status: "finished",
-      note: "打ち合いを6得点で制し、山梨学院が2回戦へ。"
+      note: "打ち合いを6得点で制し、山梨学院が2回戦へ。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10552/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10552/archive/"
     },
     M8: {
       id: "M8", block: "B", round: "r1", roundLabel: "1回戦",
@@ -99,7 +114,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "豊川", pref: "愛知" },
       teamB: { name: "長崎総科大附", pref: "長崎" },
       scoreA: 0, scoreB: 2, winner: "B", status: "finished",
-      note: "堅守速攻の長崎総科大附が完封勝利で初戦突破。"
+      note: "堅守速攻の長崎総科大附が完封勝利で初戦突破。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10559/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10559/archive/"
     },
     M9: {
       id: "M9", block: "C", round: "r1", roundLabel: "1回戦",
@@ -107,7 +124,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "前橋育英", pref: "群馬" },
       teamB: { name: "岡山学芸館", pref: "岡山" },
       scoreA: 0, scoreB: 1, winner: "B", status: "finished",
-      note: "強豪対決は岡山学芸館が1-0で制する好カード！"
+      note: "強豪対決は岡山学芸館が1-0で制する好カード！",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10560/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10560/archive/"
     },
     M10: {
       id: "M10", block: "C", round: "r1", roundLabel: "1回戦",
@@ -115,7 +134,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "西武台", pref: "埼玉" },
       teamB: { name: "済美", pref: "愛媛" },
       scoreA: 4, scoreB: 1, winner: "A", status: "finished",
-      note: "西武台が地元・埼玉の応援を背に4得点で快勝。"
+      note: "西武台が地元・埼玉の応援を背に4得点で快勝。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10553/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10553/archive/"
     },
     M11: {
       id: "M11", block: "C", round: "r1", roundLabel: "1回戦",
@@ -123,7 +144,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "星稜", pref: "石川" },
       teamB: { name: "近江", pref: "滋賀" },
       scoreA: 2, scoreB: 2, pkA: 4, pkB: 2, winner: "A", status: "finished",
-      note: "途中出場の星稜GKがPK戦で連続ストップ！激闘を制す。"
+      note: "途中出場の星稜GKがPK戦で連続ストップ！激闘を制す。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10561/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10561/archive/"
     },
     M12: {
       id: "M12", block: "C", round: "r1", roundLabel: "1回戦",
@@ -131,7 +154,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "羽黒", pref: "山形" },
       teamB: { name: "AIE国際", pref: "兵庫" },
       scoreA: 0, scoreB: 2, winner: "B", status: "finished",
-      note: "兵庫代表・AIE国際が2-0の完封勝利で初戦突破。"
+      note: "兵庫代表・AIE国際が2-0の完封勝利で初戦突破。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10554/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10554/archive/"
     },
     M13: {
       id: "M13", block: "D", round: "r1", roundLabel: "1回戦",
@@ -139,7 +164,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "富山第一", pref: "富山" },
       teamB: { name: "初芝橋本", pref: "和歌山" },
       scoreA: 2, scoreB: 0, winner: "A", status: "finished",
-      note: "富山第一が安定した試合運びで完封勝利。"
+      note: "富山第一が安定した試合運びで完封勝利。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10562/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10562/archive/"
     },
     M14: {
       id: "M14", block: "D", round: "r1", roundLabel: "1回戦",
@@ -147,7 +174,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "市立長野", pref: "長野" },
       teamB: { name: "佐賀東", pref: "佐賀" },
       scoreA: 0, scoreB: 3, winner: "B", status: "finished",
-      note: "佐賀東が3ゴールで快勝し、2回戦進出。"
+      note: "佐賀東が3ゴールで快勝し、2回戦進出。",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10555/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10555/archive/"
     },
     M15: {
       id: "M15", block: "D", round: "r1", roundLabel: "1回戦",
@@ -155,7 +184,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "帝京", pref: "東京A" },
       teamB: { name: "飯塚", pref: "福岡" },
       scoreA: 1, scoreB: 0, winner: "A", status: "finished",
-      note: "古豪・帝京が1-0で接戦を制して2回戦へ！"
+      note: "古豪・帝京が1-0で接戦を制して2回戦へ！",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10563/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10563/archive/"
     },
     M16: {
       id: "M16", block: "D", round: "r1", roundLabel: "1回戦",
@@ -163,7 +194,9 @@ window.TOURNAMENT_DATA = {
       teamA: { name: "佐野日大", pref: "栃木", featured: true },
       teamB: { name: "米子北", pref: "鳥取" },
       scoreA: 0, scoreB: 1, winner: "B", status: "finished",
-      note: "後半に米子北が大原選手のヘディングで決勝点。栃木代表・佐野日大は最後まで粘り強く戦いました。お疲れさまでした！"
+      note: "後半に米子北が大原選手のヘディングで決勝点。栃木代表・佐野日大は最後まで粘り強く戦いました。お疲れさまでした！",
+      videoUrl: "https://sportsbull.jp/highschool_soccer/game/10556/highlight/",
+      archiveUrl: "https://sportsbull.jp/highschool_soccer/game/10556/archive/"
     }
   },
 
