@@ -15,8 +15,10 @@ window.TOURNAMENT_DATA = {
     period: "2026年12月28日（月）〜 2027年1月11日（月・祝）",
     mainVenue: "MUFGスタジアム（国立競技場）",
     totalTeams: 48,
-    lastUpdated: "2026年12月29日 18:30 時点（1回戦全16試合 結果反映済み）",
+    lastUpdated: "2026年12月29日 19:15 時点（1回戦全16試合 結果・スポブル動画導線対応）",
+    sportsbullUrl: "https://sportsbull.jp/highschool-soccer/",
     officialUrls: [
+      { label: "スポブル（全試合無料配信・ハイライト）", url: "https://sportsbull.jp/highschool-soccer/" },
       { label: "JFA公式サイト（日程・結果）", url: "https://www.jfa.jp/match/alljapan_highschool_2026/" },
       { label: "日本テレビ 大会公式サイト", url: "https://www.ntv.co.jp/soc/105/" }
     ]
