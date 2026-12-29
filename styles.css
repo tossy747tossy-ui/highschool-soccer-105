@@ -1234,6 +1234,19 @@ code {
   font-size: 0.96rem;
 }
 
+.video-link-secondary {
+  margin-top: 8px;
+  background: rgba(22, 163, 74, 0.16);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
+
+.video-link-secondary:hover {
+  background: linear-gradient(135deg, var(--pitch-400), var(--pitch-500));
+  color: var(--navy-950);
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.3);
+}
+
 .video-helper-note {
   margin: 6px 0 0;
   font-size: 0.74rem;
