@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第105回全国高校サッカー選手権大会｜日程・トーナメント表・結果速報</title>
+  <meta name="description" content="家族みんなでパッと見やすい！第105回全国高校サッカー選手権大会（2026年度）のスケジュール、左右に広がるトーナメント表、試合結果まとめ。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ヘッダーナビ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">105th</span>
+        <span class="brand-text">高校サッカー選手権</span>
+      </a>
+      <nav class="nav-links" aria-label="ページ内メニュー">
+        <a href="#schedule">日程</a>
+        <a href="#bracket">トーナメント表</a>
+        <a href="#matches">試合結果・カード</a>
+        <a href="#highlights">注目</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ヒーローセクション（テレビ中継風ネイビー×ゴールド） -->
+    <section class="hero">
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>2026年度 冬開催・全国48校の頂点へ</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-edition">第105回</span>
+          <span class="hero-main">全国高校サッカー<br class="sp-only" />選手権大会</span>
+        </h1>
+        <p class="hero-subtitle">
+          スケジュール・左右に広がるトーナメント表・試合結果を<br />
+          家族みんなで見やすくまとめました。
+        </p>
+
+        <!-- サマリーカード -->
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">開催期間</span>
+            <strong class="stat-value">12/28<small>（月）</small> 〜 1/11<small>（月・祝）</small></strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">開幕戦・決勝 会場</span>
+            <strong class="stat-value">国立競技場<small>（MUFGスタジアム）</small></strong>
+          </div>
+          <div class="stat-card stat-card-gold">
+            <span class="stat-label">次の注目ラウンド</span>
+            <strong class="stat-value">2回戦：12/31<small>（木）16試合</small></strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#bracket" class="btn btn-gold">トーナメント表を見る</a>
+          <a href="#matches" class="btn btn-outline">試合結果・日程一覧</a>
+        </div>
+        <p class="updated-note" id="last-updated"></p>
+      </div>
+    </section>
+
+    <!-- クイック検索バー -->
+    <section class="search-band" aria-label="学校・都道府県検索">
+      <div class="container search-inner">
+        <label for="team-search" class="search-label">学校・都道府県でさがす</label>
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="team-search"
+            class="search-input"
+            placeholder="例：栃木、佐野日大、静岡学園、青森山田…"
+            autocomplete="off"
+          />
+          <button type="button" id="clear-search" class="search-clear" aria-label="検索をクリア" hidden>×</button>
+        </div>
+        <div class="quick-chips" aria-label="よく調べるキーワード">
+          <button type="button" class="chip" data-q="栃木">栃木（佐野日大）</button>
+          <button type="button" class="chip" data-q="静岡学園">静岡学園</button>
+          <button type="button" class="chip" data-q="青森山田">青森山田</button>
+          <button type="button" class="chip" data-q="神村学園">神村学園</button>
+          <button type="button" class="chip" data-q="帝京">帝京</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 大会スケジュール -->
+    <section id="schedule" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">SCHEDULE</span>
+          <h2 class="section-title">大会スケジュール</h2>
+          <p class="section-desc">カードをタップすると、そのラウンドの試合一覧にジャンプします。</p>
+        </div>
+        <div class="schedule-grid" id="schedule-grid"></div>
+      </div>
+    </section>
+
+    <!-- 左右に広がるトーナメント表 -->
+    <section id="bracket" class="section section-alt">
+      <div class="container container-wide">
+        <div class="section-head">
+          <span class="section-kicker">TOURNAMENT BRACKET</span>
+          <h2 class="section-title">左右に広がるトーナメント表</h2>
+          <p class="section-desc">
+            左の山（A・Bブロック）と右の山（C・Dブロック）から、中央の<strong>決勝戦（1/11 国立）</strong>を目指します。<br />
+            各カードをタップすると、会場・キックオフ時刻・試合メモが開きます。
+          </p>
+        </div>
+
+        <!-- 表示モード切り替え（スマホで便利！） -->
+        <div class="bracket-controls">
+          <div class="segmented" role="tablist" aria-label="トーナメント表示切り替え">
+            <button type="button" class="seg-btn active" data-view="full" role="tab" aria-selected="true">全体（左右ワイド）</button>
+            <button type="button" class="seg-btn" data-view="A" role="tab" aria-selected="false">Aブロック</button>
+            <button type="button" class="seg-btn" data-view="B" role="tab" aria-selected="false">Bブロック</button>
+            <button type="button" class="seg-btn" data-view="C" role="tab" aria-selected="false">Cブロック</button>
+            <button type="button" class="seg-btn" data-view="D" role="tab" aria-selected="false">Dブロック</button>
+          </div>
+          <span class="scroll-hint">※全体表示は左右にスクロールできます →</span>
+        </div>
+
+        <!-- 全体（左右に広がる）トーナメント表 -->
+        <div class="bracket-scroller" id="bracket-full-wrap">
+          <div class="bracket-wide" id="bracket-wide"></div>
+        </div>
+
+        <!-- ブロック別拡大ビュー（スマホ・見返し用） -->
+        <div class="bracket-block-wrap" id="bracket-block-wrap" hidden></div>
+
+        <!-- 凡例 -->
+        <div class="bracket-legend">
+          <span class="legend-item"><span class="legend-dot win"></span>勝利・勝ち上がり</span>
+          <span class="legend-item"><span class="legend-dot seed"></span>シード（2回戦から登場）</span>
+          <span class="legend-item"><span class="legend-dot tochigi"></span>注目・栃木代表</span>
+          <span class="legend-item"><span class="legend-dot search"></span>検索に一致</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 試合結果・対戦カード一覧 -->
+    <section id="matches" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">MATCHES &amp; RESULTS</span>
+          <h2 class="section-title">日程別 スコア・対戦カード</h2>
+          <p class="section-desc">タブを切り替えて「今日の結果」や「12/31の予定」をすぐ確認できます。</p>
+        </div>
+
+        <div class="round-tabs" role="tablist" aria-label="ラウンド別タブ">
+          <button type="button" class="tab-btn active" data-round="r1" role="tab" aria-selected="true">1回戦 結果<small>（12/28・29）</small></button>
+          <button type="button" class="tab-btn" data-round="r2" role="tab" aria-selected="false">2回戦 予定<small>（12/31）</small></button>
+          <button type="button" class="tab-btn" data-round="r3" role="tab" aria-selected="false">3回戦<small>（1/2）</small></button>
+          <button type="button" class="tab-btn" data-round="qf" role="tab" aria-selected="false">準々決勝<small>（1/4）</small></button>
+          <button type="button" class="tab-btn" data-round="sf" role="tab" aria-selected="false">準決勝<small>（1/9）</small></button>
+          <button type="button" class="tab-btn" data-round="final" role="tab" aria-selected="false">決勝戦<small>（1/11）</small></button>
+          <button type="button" class="tab-btn" data-round="all" role="tab" aria-selected="false">すべて</button>
+        </div>
+
+        <p class="search-status" id="search-status" hidden></p>
+        <div class="matches-grid" id="matches-grid"></div>
+      </div>
+    </section>
+
+    <!-- 1回戦ハイライト & 応援コーナー -->
+    <section id="highlights" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">HIGHLIGHTS</span>
+          <h2 class="section-title">1回戦のピックアップ</h2>
+          <p class="section-desc">開幕からドラマが満載！家族の会話が弾む注目ポイントをまとめました。</p>
+        </div>
+        <div class="highlight-grid">
+          <article class="highlight-card highlight-featured">
+            <span class="hl-badge">栃木代表・応援</span>
+            <h3>佐野日大、最後まで粘り強く戦う</h3>
+            <p>
+              強豪・米子北（鳥取）を相手に緊迫の展開。後半のヘディング弾で <strong>0 - 1</strong> と惜しくも初戦突破はなりませんでしたが、堂々とした戦いぶりでした！
+            </p>
+          </article>
+          <article class="highlight-card">
+            <span class="hl-badge">開幕戦 PK決着</span>
+            <h3>堀越 0 - 0（PK 1-4）三重</h3>
+            <p>国立競技場での開幕戦はスコアレスのままPK戦へ。三重が落ち着いて4人成功させ、2回戦進出を決めました。</p>
+          </article>
+          <article class="highlight-card">
+            <span class="hl-badge">衝撃の10得点</span>
+            <h3>静岡学園 10 - 0 興南</h3>
+            <p>名門・静岡学園が圧倒的な攻撃力を発揮して大勝スタート。2回戦では徳島市立（PK戦勝利）と対戦します。</p>
+          </article>
+          <article class="highlight-card">
+            <span class="hl-badge">劇的PKストップ</span>
+            <h3>星稜 2 - 2（PK 4-2）近江</h3>
+            <p>打ち合いの末、途中出場の星稜GKがPK戦で連続ストップ！激闘を制して2回戦へ駒を進めました。</p>
+          </article>
+        </div>
+
+        <!-- 公式サイトリンク -->
+        <div class="official-box">
+          <h3>最新速報・詳細データ（公式）</h3>
+          <p>リアルタイムの試合速報や得点経過・選手メンバーは、以下の公式サイトでもご覧いただけます。</p>
+          <div class="official-links" id="official-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">第105回全国高校サッカー選手権大会 家族向け観戦ガイド</p>
+      <p class="footer-note">
+        ※試合結果・日程は公開情報をもとにまとめています。正確な最新情報・放送予定は JFA および日本テレビ公式サイトをご確認ください。<br />
+        ※スコア更新は <code>data/tournament.js</code> を編集するだけでページ全体に自動反映されます。
+      </p>
+    </div>
+  </footer>
+
+  <!-- 試合詳細モーダル -->
+  <div class="modal-backdrop" id="match-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="閉じる">×</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/tournament.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
